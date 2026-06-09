@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIANA'S ROASTED 🔥</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050914;
+    --navy: #0a1226;
+    --navy-card: #0f1a33;
+    --navy-border: #1a2850;
+    --white: #ffffff;
+    --off-white: #e9ecf2;
+    --muted: #6b7d99;
+    --gold: #d4a843;
+    --gold-bright: #f0cc6a;
+    --fire: #ff5e3a;
+    --fire-glow: #ff7b5c;
+    --radius: 18px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Glow orbs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -15%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,94,58,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 28px;
+    gap: 10px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .nav-brand span { color: var(--fire); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 30px 20px 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .liana { color: var(--white); }
+  .hero h1 .roasted {
+    color: var(--fire);
+    text-shadow: 0 0 60px rgba(255,94,58,0.5), 0 0 120px rgba(255,94,58,0.2);
+  }
+
+  .hero .flame-deco {
+    font-size: 2.5rem;
+    margin-top: 4px;
+    animation: flicker 1.8s ease-in-out infinite alternate;
+    display: block;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.4; transform: scale(0.95); filter: blur(0px); }
+    100% { opacity: 1; transform: scale(1.08); filter: blur(0.5px); }
+  }
+
+  .hero .tagline {
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 14px;
+    font-weight: 500;
+  }
+
+  .hero .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 18px auto 0;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  /* ── UPLOAD ── */
+  .upload-zone {
+    background: var(--navy-card);
+    border: 2px dashed var(--navy-border);
+    border-radius: var(--radius);
+    padding: 44px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upload-zone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,94,58,0.03) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .upload-zone:hover::before,
+  .upload-zone.drag-over::before { opacity: 1; }
+
+  .upload-zone:hover,
+  .upload-zone.drag-over {
+    border-color: var(--fire);
+    border-style: solid;
+    box-shadow: 0 0 40px rgba(255,94,58,0.08), inset 0 0 40px rgba(255,94,58,0.03);
+  }
+
+  .upload-zone .icon-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255,94,58,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .upload-zone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .upload-zone p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .upload-zone input[type="file"] { display: none; }
+
+  /* ── GALLERY ── */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .gallery:empty { display: none; }
+
+  .gallery-card {
+    background: var(--navy-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--navy-border);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 3/4;
+  }
+
+  .gallery-card:hover {
+    border-color: rgba(255,94,58,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,94,58,0.08);
+  }
+
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-card .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5,9,20,0.95) 0%, rgba(5,9,20,0.4) 40%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .gallery-card:hover .card-overlay { opacity: 1; }
+
+  .card-overlay .fit-num {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .card-overlay .mini-roast-btn {
+    background: var(--fire);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+
+  .card-overlay .mini-roast-btn:hover {
+    background: var(--fire-glow);
+    box-shadow: 0 4px 16px rgba(255,94,58,0.4);
+  }
+
+  .card-overlay .mini-roast-btn.roasted {
+    background: var(--gold);
+  }
+
+  .gallery-card .roasted-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    display: none;
+  }
+
+  .gallery-card.roasted-card .roasted-badge { display: block; }
+
+  /* ── ACTION BAR ── */
+  .action-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .action-bar.hidden { display: none; }
+
+  .btn {
+    padding: 15px 34px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--fire), #e84a2c);
+    color: white;
+    box-shadow: 0 6px 24px rgba(255,94,58,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,94,58,0.45);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--navy-border);
+    padding: 15px 24px;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--muted);
+    color: var(--off-white);
+  }
+
+  /* ── LOADING ── */
+  .loading-overlay {
+    display: none;
+    text-align: center;
+    padding: 32px 0;
+  }
+
+  .loading-overlay.active { display: block; }
+
+  .flame-spinner {
+    display: inline-flex;
+    gap: 8px;
+    font-size: 1.6rem;
+    animation: bounce 1s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .loading-overlay p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── RESULTS ── */
+  .results-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .roast-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--radius);
+    padding: 24px;
+    animation: cardIn 0.4s ease;
+    transition: all 0.2s;
+  }
+
+  .roast-card:hover {
+    border-color: rgba(255,94,58,0.25);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .roast-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .roast-card-header .fit-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .roast-card-header .flames {
+    font-size: 0.9rem;
+  }
+
+  .roast-card .roast-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--off-white);
+    white-space: pre-wrap;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,9,20,0.92);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--navy);
+    border: 1px solid var(--navy-border);
+    border-radius: 20px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    animation: modIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  @keyframes modIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px 0;
+    position: sticky;
+    top: 0;
+    background: var(--navy);
+    z-index: 1;
+  }
+
+  .modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--fire);
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--navy-border);
+    color: var(--muted);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover {
+    background: rgba(255,94,58,0.12);
+    border-color: var(--fire);
+    color: var(--fire);
+  }
+
+  .modal-body {
+    padding: 20px 26px 28px;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--off-white);
+    white-space: pre-wrap;
+  }
+
+  /* ── ERROR ── */
+  .error-toast {
+    display: none;
+    padding: 14px 20px;
+    background: rgba(255,94,58,0.08);
+    border: 1px solid rgba(255,94,58,0.25);
+    border-radius: 12px;
+    color: #f0a090;
+    font-size: 0.88rem;
+    margin-top: 16px;
+    animation: cardIn 0.3s ease;
+  }
+
+  .error-toast.active { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 28px 20px 36px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--navy-border);
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 500px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hero h1 { font-size: 2.5rem; }
+    .btn { padding: 13px 22px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<nav>
+  <div class="nav-brand"><span>🔥</span> LIANA'S ROASTED</div>
+</nav>
+
+<div class="hero">
+  <h1>
+    <span class="liana">LIANA'S</span><br>
+    <span class="roasted">ROASTED</span>
+  </h1>
+  <span class="flame-deco">🔥👗✨🔥</span>
+  <p class="tagline">Drop a fit. Get destroyed.</p>
+  <div class="divider"></div>
+</div>
+
+<main>
+  <!-- UPLOAD -->
+  <div class="upload-zone" id="uploadZone">
+    <div class="icon-circle">📸</div>
+    <h3>Drop your outfit here</h3>
+    <p>JPG, PNG, WebP &nbsp;·&nbsp; Multiple files &nbsp;·&nbsp; Max 20MB</p>
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-toast" id="errorToast"></div>
+
+  <!-- LOADING -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="flame-spinner">🔥</div>
+    <p>Sharpening the insults...</p>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar hidden" id="actionBar">
+    <button class="btn btn-primary" id="btnRoastAll">🔥 ROAST ALL FITS</button>
+    <button class="btn btn-ghost" id="btnClear">Clear All</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-grid" id="resultsGrid"></div>
+</main>
+
+<footer>LIANA'S ROASTED &copy; 2026 &nbsp;·&nbsp; AI-Powered &nbsp;·&nbsp; Don't take it personally</footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🔥 The Verdict</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  const OR_KEY = atob('c2stb3ItdjEtM2MzNmNmMDgxYjQ4OGZkYjI0N2RiODA3MGFhOGNiODdlYzgzM2QzM2E4Mzg1NWVlZmFhNWQ1ODlmMGY1MTg0Yw==');
+  const OR_MODEL = 'google/gemma-4-31b-it:free';
+  const outfits = [];
+
+  const $ = id => document.getElementById(id);
+  const uploadZone = $('uploadZone');
+  const fileInput = $('fileInput');
+  const gallery = $('gallery');
+  const actionBar = $('actionBar');
+  const btnRoastAll = $('btnRoastAll');
+  const btnClear = $('btnClear');
+  const loadingOverlay = $('loadingOverlay');
+  const errorToast = $('errorToast');
+  const resultsGrid = $('resultsGrid');
+  const modalOverlay = $('modalOverlay');
+  const modalBody = $('modalBody');
+  const modalClose = $('modalClose');
+
+  // UPLOAD EVENTS
+  uploadZone.addEventListener('click', () => fileInput.click());
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    handleFiles([...e.dataTransfer.files]);
+  });
+  fileInput.addEventListener('change', () => {
+    handleFiles([...fileInput.files]);
+    fileInput.value = '';
+  });
+
+  // FILE HANDLING
+  async function handleFiles(files) {
+    const imgs = files.filter(f => f.type.startsWith('image/'));
+    if (!imgs.length) { showError('Please upload image files only.'); return; }
+    hideError();
+    for (const f of imgs) {
+      if (f.size > 20*1024*1024) { showError('"' + f.name + '" is too large. Max 20MB.'); continue; }
+      const b64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(',')[1]);
+        r.onerror = rej;
+        r.readAsDataURL(f);
+      });
+      outfits.push({
+        id: Date.now() + '_' + Math.random().toString(36).slice(2,8),
+        base64: b64,
+        name: f.name.replace(/\.[^.]+$/,''),
+        roasted: false,
+        roastText: null
+      });
+    }
+    renderGallery();
+  }
+
+  // GALLERY
+  function renderGallery() {
+    gallery.innerHTML = '';
+    outfits.forEach((o, i) => {
+      const card = document.createElement('div');
+      card.className = 'gallery-card' + (o.roasted ? ' roasted-card' : '');
+      card.innerHTML =
+        '<img src="data:image/jpeg;base64,' + o.base64 + '" alt="Fit #' + (i+1) + '">' +
+        '<div class="roasted-badge">ROASTED</div>' +
+        '<div class="card-overlay">' +
+          '<span class="fit-num">FIT #' + (i+1) + '</span>' +
+          '<button class="mini-roast-btn' + (o.roasted ? ' roasted' : '') + '">' + (o.roasted ? '✓ View Roast' : '🔥 Roast Me') + '</button>' +
+        '</div>';
+      card.querySelector('.mini-roast-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        if (o.roasted) openModal(o); else roastSingle(o.id);
+      });
+      card.addEventListener('click', () => {
+        if (o.roasted) openModal(o); else roastSingle(o.id);
+      });
+      gallery.appendChild(card);
+    });
+    actionBar.classList.toggle('hidden', outfits.length === 0);
+    if (outfits.length) gallery.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ROAST SINGLE
+  async function roastSingle(id) {
+    const o = outfits.find(x => x.id === id);
+    if (!o || o.roasted) return;
+    hideError(); showLoading(); disableAll(true);
+    try {
+      o.roastText = await callAI(o.base64);
+      o.roasted = true;
+      renderGallery(); renderResults(); openModal(o);
+    } catch(e) { showError('Roast failed: ' + e.message); }
+    finally { hideLoading(); disableAll(false); }
+  }
+
+  // ROAST ALL
+  btnRoastAll.addEventListener('click', async () => {
+    const unroasted = outfits.filter(o => !o.roasted);
+    if (!unroasted.length) return;
+    hideError(); showLoading(); disableAll(true);
+    for (const o of unroasted) {
+      try { o.roastText = await callAI(o.base64); o.roasted = true; }
+      catch(e) { o.roastText = '⚠️ ' + e.message; o.roasted = true; }
+      renderGallery(); renderResults();
+    }
+    hideLoading(); disableAll(false);
+    resultsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // CLEAR
+  btnClear.addEventListener('click', () => {
+    outfits.length = 0;
+    gallery.innerHTML = '';
+    actionBar.classList.add('hidden');
+    resultsGrid.innerHTML = '';
+    hideError();
+  });
+
+  // AI CALL
+  async function callAI(b64) {
+    const sys = "You are ROAST MASTER 9000 — a savage, hilarious AI fashion critic. You roast outfits with brutal wit.\n\nRULES:\n- Be BRUTALLY funny but playful. Make them laugh.\n- Roast: the fit, colors, coordination, vibe, accessories, shoes, pose, background — everything.\n- Use emojis 🔥💀😭👗✨\n- Pop culture & meme references encouraged.\n- Start with a punchy one-liner, then 2-3 short paragraphs.\n- End with: 🔥 Roast Level: X/5 — [name]\nVerdict: [funny verdict]\n- Under 200 words. No mercy. Not cruel.";
+
+    // Fallback free models to try if primary is rate-limited
+    const models = [OR_MODEL, 'google/gemma-4-26b-a4b-it:free', 'moonshotai/kimi-k2.6:free'];
+
+    for (let mi = 0; mi < models.length; mi++) {
+      const model = models[mi];
+
+      // Up to 3 retries per model with backoff
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) await sleep(2000 * attempt); // 2s, 4s
+
+        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + OR_KEY,
+            'HTTP-Referer': window.location.href,
+            'X-Title': 'Lianas Roasted'
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: [
+              { role: 'system', content: sys },
+              { role: 'user', content: [
+                { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + b64, detail: 'high' } },
+                { type: 'text', text: 'Roast this outfit. Go hard. 🔥' }
+              ]}
+            ],
+            max_tokens: 500, temperature: 1.0
+          })
+        });
+
+        const d = await r.json();
+
+        if (r.ok) return d.choices[0].message.content;
+
+        // Rate limited — try again or next model
+        if (r.status === 429) {
+          console.warn('Rate limited on ' + model + ', attempt ' + (attempt+1));
+          continue;
+        }
+
+        // Other errors — break out of retry loop
+        throw new Error(d.error?.message || 'API error ' + r.status);
+      }
+    }
+
+    throw new Error('All models rate-limited. Wait a minute and try again. Free tier has limits!');
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // RESULTS
+  function renderResults() {
+    const rd = outfits.filter(o => o.roasted);
+    if (!rd.length) { resultsGrid.innerHTML = ''; return; }
+    resultsGrid.innerHTML = rd.map(o => {
+      const m = o.roastText?.match(/Roast Level:\s*(\d)\/5/);
+      const f = m ? '🔥'.repeat(+m[1]) : '🔥🔥🔥';
+      return '<div class="roast-card"><div class="roast-card-header"><span class="fit-badge">FIT #' + (outfits.indexOf(o)+1) + '</span><span class="flames">' + f + '</span></div><div class="roast-text">' + (o.roastText||'') + '</div></div>';
+    }).join('');
+  }
+
+  // MODAL
+  function openModal(o) { modalBody.textContent = o.roastText || ''; modalOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { modalOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // HELPERS
+  function showLoading() { loadingOverlay.classList.add('active'); }
+  function hideLoading() { loadingOverlay.classList.remove('active'); }
+  function showError(m) { errorToast.textContent = '⚠️ ' + m; errorToast.classList.add('active'); }
+  function hideError() { errorToast.classList.remove('active'); }
+  function disableAll(v) { document.querySelectorAll('.mini-roast-btn, .btn-primary').forEach(b => b.disabled = v); }
+</script>
+</body>
+</html>
